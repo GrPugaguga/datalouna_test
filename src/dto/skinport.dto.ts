@@ -14,14 +14,29 @@ export const skinportItemSchema = {
 };
 
 export const getSkinportItemsSchema = {
-    summary: 'Get processed Skinport items',
-    description: 'Returns an array of items from Skinport, processed to show minimum tradable and non-tradable prices. Results are cached.',
+    summary: 'Get processed Skinport items with pagination',
+    description: 'Returns a paginated array of items from Skinport, processed to show minimum tradable and non-tradable prices. Results are cached.',
     tags: ['Skinport'],
+    querystring: {
+        type: 'object',
+        properties: {
+            page: { type: 'integer', default: 1, minimum: 1 },
+            limit: { type: 'integer', default: 100, minimum: 1, maximum: 1000 }
+        }
+    },
     response: {
         200: {
-            description: 'A list of processed Skinport items.',
-            type: 'array',
-            items: skinportItemSchema
+            description: 'A paginated list of processed Skinport items.',
+            type: 'object',
+            properties: {
+                totalItems: { type: 'integer' },
+                page: { type: 'integer' },
+                limit: { type: 'integer' },
+                items: {
+                    type: 'array',
+                    items: skinportItemSchema
+                }
+            }
         }
     }
-}
+};
