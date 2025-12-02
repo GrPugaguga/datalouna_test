@@ -6,11 +6,11 @@ export interface BaseAPIProduct {
     updated_at: number;
 }
 
-export interface DBProduct {
-    id: string;
+export interface Product {
+    id: number;
     name: string;
-    quantity: number;
     price: number;
+    stock_quantity: number;
 }
 
 export interface SkinPortBaseProduct extends BaseAPIProduct {
