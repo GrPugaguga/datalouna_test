@@ -24,14 +24,4 @@ export class ProductRepository {
         return product;
     }
 
-    async decreaseStock(id: number, quantity:number): Promise<Product | undefined> {
-        const [product] = await sql<Product[]>`
-            UPDATE products SET stock_quantity = stock_quantity - ${quantity} WHERE id = ${id}
-            RETURNING id, name, price, stock_quantity
-        `;
-        if (product && typeof product.price === 'string') {
-            product.price = parseFloat(product.price);
-        }
-        return product;
-    }
 }
